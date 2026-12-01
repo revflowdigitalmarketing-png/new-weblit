@@ -164,11 +164,13 @@ const softCard =
 const GRAIN =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
-/** Soft green glow rising from the bottom-right corner, plus grain. Decorative only. */
+/** Soft diagonal green light, plus grain. Decorative only. */
 function SoftGlow() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-      <div className="absolute -bottom-[45%] -right-[35%] h-[110%] w-[95%] rounded-[50%] bg-[radial-gradient(closest-side,oklch(0.55_0.14_153/0.35),oklch(0.35_0.09_150/0.15)_55%,transparent)] blur-2xl" />
+      {/* a soft diagonal sweep of light, not a circle: darkest top-left, brightest in a
+          wide band from the bottom middle up to the right edge, easing off in the corner */}
+      <div className="absolute -inset-[15%] bg-[linear-gradient(125deg,transparent_42%,oklch(0.42_0.11_152/0.32)_60%,oklch(0.52_0.13_153/0.4)_70%,oklch(0.38_0.1_151/0.22)_82%,transparent_96%)] blur-2xl" />
       <div
         className="absolute inset-0 opacity-[0.07] mix-blend-overlay"
         style={{ backgroundImage: GRAIN }}
