@@ -29,7 +29,7 @@ export function Process() {
           {/* Step 1: describe your business */}
           <Reveal as="li" className="h-full min-w-0">
             <div className={cn(card, softCard)}>
-              <SoftGlow />
+              <Sheen />
               <p className={label}>{one?.label}</p>
               <h3 className={title}>{one?.title}</h3>
               <div className="mt-5 min-w-0 flex-1 [&>form]:h-full">
@@ -172,13 +172,26 @@ function SoftGlow() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <div
-        className="absolute -bottom-[10%] left-[22%] h-[120%] w-[62%] origin-bottom rotate-[14deg] bg-[linear-gradient(90deg,transparent_0%,oklch(0.36_0.1_152/0.35)_30%,oklch(0.55_0.15_153/0.75)_62%,oklch(0.6_0.16_153/0.85)_70%,transparent_80%)] blur-[18px]"
+        className="beam-sway absolute -bottom-[10%] left-[22%] h-[120%] w-[62%] origin-bottom bg-[linear-gradient(90deg,transparent_0%,oklch(0.36_0.1_152/0.35)_30%,oklch(0.55_0.15_153/0.75)_62%,oklch(0.6_0.16_153/0.85)_70%,transparent_80%)] blur-[18px]"
         style={{ maskImage: fadeUp, WebkitMaskImage: fadeUp }}
       />
       <div
-        className="absolute -bottom-[5%] right-[2%] h-[70%] w-[16%] origin-bottom rotate-[14deg] bg-[linear-gradient(90deg,transparent,oklch(0.5_0.13_153/0.45)_55%,transparent)] blur-[10px]"
+        className="beam-sway-b absolute -bottom-[5%] right-[2%] h-[70%] w-[16%] origin-bottom bg-[linear-gradient(90deg,transparent,oklch(0.5_0.13_153/0.45)_55%,transparent)] blur-[10px]"
         style={{ maskImage: fadeUp, WebkitMaskImage: fadeUp }}
       />
+      <div
+        className="absolute inset-0 opacity-[0.16] mix-blend-overlay"
+        style={{ backgroundImage: GRAIN }}
+      />
+    </div>
+  );
+}
+
+/** Card 1: no light effect, just grain and a faint sheen from the top edge. */
+function Sheen() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+      <div className="absolute inset-x-0 top-0 h-1/2 bg-[linear-gradient(180deg,oklch(1_0_0/0.045),transparent)]" />
       <div
         className="absolute inset-0 opacity-[0.16] mix-blend-overlay"
         style={{ backgroundImage: GRAIN }}

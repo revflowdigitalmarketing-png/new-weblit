@@ -22,7 +22,12 @@ export function BriefCard({ stacked = false }: { stacked?: boolean }) {
   return (
     <form
       onSubmit={submit}
-      className="rounded-[1.25rem] bg-[oklch(0.97_0.015_150/0.8)] p-3 text-left text-[oklch(0.16_0.01_150)] shadow-[0_30px_80px_-30px_oklch(0.718_0.16_153/0.55),inset_0_1px_0_0_oklch(1_0_0/0.8)] backdrop-blur-xl sm:p-4"
+      className={cn(
+        "rounded-[1.25rem] bg-[oklch(0.97_0.015_150/0.8)] p-3 text-left text-[oklch(0.16_0.01_150)] backdrop-blur-xl sm:p-4",
+        stacked
+          ? "bg-[oklch(0.95_0.008_150)] shadow-[inset_0_1px_0_0_oklch(1_0_0/0.8)]"
+          : "shadow-[0_30px_80px_-30px_oklch(0.718_0.16_153/0.55),inset_0_1px_0_0_oklch(1_0_0/0.8)]",
+      )}
     >
       <label htmlFor={`${id}-brief`} className="sr-only">
         {hero.brief.label}

@@ -293,6 +293,14 @@
     animation: flow-a 34s ease-in-out infinite alternate-reverse;
   }
 
+  /* Process card 3: the light beam drifts and breathes, slowly. */
+  .beam-sway {
+    animation: beam-sway 9s ease-in-out infinite alternate;
+  }
+  .beam-sway-b {
+    animation: beam-sway 11s ease-in-out -4s infinite alternate-reverse;
+  }
+
   /* Scroll reveal (see components/site/Reveal.tsx). Visible by default without JS. */
   /* Content rises in from the bottom of the screen, unblurring as it arrives. */
   .reveal {
@@ -387,5 +395,19 @@
     opacity: 1;
     filter: blur(0);
     transform: none;
+  }
+}
+
+@keyframes beam-sway {
+  0% {
+    transform: translateX(-6%) rotate(10deg);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(6%) rotate(18deg);
+    opacity: 0.85;
   }
 }
