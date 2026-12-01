@@ -28,7 +28,8 @@ export function Process() {
         <ol className="mx-auto mt-12 grid max-w-[1080px] gap-3 sm:mt-14 lg:grid-cols-3">
           {/* Step 1: describe your business */}
           <Reveal as="li" className="h-full min-w-0">
-            <div className={cn(card, "bg-fill")}>
+            <div className={cn(card, softCard)}>
+              <SoftGlow />
               <p className={label}>{one?.label}</p>
               <h3 className={title}>{one?.title}</h3>
               <div className="mt-5 min-w-0 flex-1 [&>form]:h-full">
@@ -50,38 +51,37 @@ export function Process() {
             </div>
           </Reveal>
 
-          {/* Step 3: see it, then pay (ribbed green glass card, after the reference) */}
+          {/* Step 3: see it, then pay */}
           <Reveal as="li" className="h-full min-w-0" delay={160}>
-            <div className={cn(card, "relative isolate overflow-hidden bg-[#050906]")}>
-              <RibbedGlass />
-              <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-ink/55">
-                <span>{three?.label}</span>
-                <span>{three?.tag}</span>
-              </div>
+            <div className={cn(card, softCard)}>
+              <SoftGlow />
+              <p className={label}>{three?.label}</p>
               <h3 className={title}>{three?.title}</h3>
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink/75">{three?.body}</p>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink/65">{three?.body}</p>
 
-              <div className="mt-auto pt-10">
+              <div className="mt-auto pt-8">
                 <p className="flex items-baseline gap-2">
-                  <span className="text-[2.6rem] font-medium leading-none tracking-[-0.04em] text-ink">
+                  <span className="text-[2.4rem] font-medium leading-none tracking-[-0.04em] text-ink">
                     {three?.figure}
                   </span>
                   <span className="text-sm text-ink/55">{three?.figureNote}</span>
                 </p>
-                <div className="mt-4 h-px bg-ink/15">
-                  <div className="h-px w-1/3 bg-ink/70" />
-                </div>
-                <div className="mt-3 flex items-center justify-between gap-3">
-                  <ul className="flex gap-4 whitespace-nowrap font-mono text-[11px] text-ink/50">
-                    {three?.stages?.map((s) => (
-                      <li key={s}>{s}</li>
+                <div className="mt-4 flex items-center justify-between gap-3">
+                  <ul className="flex flex-wrap gap-1.5">
+                    {three?.stages?.map((st) => (
+                      <li
+                        key={st}
+                        className="rounded-full bg-white/[0.06] px-2.5 py-1 text-xs text-ink/80 shadow-[inset_0_0_0_1px_oklch(1_0_0/0.07)]"
+                      >
+                        {st}
+                      </li>
                     ))}
                   </ul>
                   <Link
                     to="/contact"
                     aria-label={three?.cta}
                     title={three?.cta}
-                    className="group flex shrink-0 items-center gap-2.5 text-[0.8125rem] font-medium text-ink"
+                    className="group shrink-0"
                   >
                     <span className="grid size-11 place-items-center rounded-full bg-white text-paper transition-transform duration-300 group-hover:scale-105">
                       <ArrowRight className="size-4" strokeWidth={2} aria-hidden />
@@ -157,18 +157,22 @@ function CountUpBig({ text }: { text: string }) {
   );
 }
 
-/** Dark ribbed glass with a diagonal streak of green light, decorative only. */
-function RibbedGlass() {
+/** Cards 1 and 3, after the reference: near-black, fine grain, a faint edge. */
+const softCard =
+  "relative isolate overflow-hidden bg-[#0b0e0c] shadow-[inset_0_0_0_1px_oklch(1_0_0/0.05)]";
+
+const GRAIN =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
+
+/** Soft green glow rising from the bottom-right corner, plus grain. Decorative only. */
+function SoftGlow() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-      {/* diagonal light band */}
-      <div className="absolute -inset-[20%] rotate-[-28deg] bg-[linear-gradient(90deg,transparent_30%,oklch(0.45_0.13_152/0.55)_44%,oklch(0.78_0.16_153/0.9)_50%,oklch(0.45_0.13_152/0.55)_56%,transparent_70%)] blur-xl" />
-      <div className="absolute -inset-[20%] translate-x-[18%] rotate-[-28deg] bg-[linear-gradient(90deg,transparent_42%,oklch(0.6_0.15_153/0.35)_50%,transparent_58%)] blur-lg" />
-      {/* vertical ribs of the glass */}
-      <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,oklch(1_0_0/0.07)_0px,oklch(1_0_0/0)_2px,oklch(0_0_0/0.35)_5px,oklch(1_0_0/0)_8px)] mix-blend-overlay" />
-      <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,transparent_0px,transparent_6px,oklch(0_0_0/0.25)_7px,transparent_8px)]" />
-      {/* keep text areas readable */}
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,oklch(0.1_0.008_150/0.75)_0%,transparent_40%,transparent_60%,oklch(0.1_0.008_150/0.8)_100%)]" />
+      <div className="absolute -bottom-[45%] -right-[35%] h-[110%] w-[95%] rounded-[50%] bg-[radial-gradient(closest-side,oklch(0.55_0.14_153/0.35),oklch(0.35_0.09_150/0.15)_55%,transparent)] blur-2xl" />
+      <div
+        className="absolute inset-0 opacity-[0.07] mix-blend-overlay"
+        style={{ backgroundImage: GRAIN }}
+      />
     </div>
   );
 }
