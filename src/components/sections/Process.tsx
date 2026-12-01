@@ -164,15 +164,23 @@ const softCard =
 const GRAIN =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
-/** Soft diagonal green light, plus grain. Decorative only. */
+/** Beam of green light rising from the bottom, plus film grain. Decorative only. */
 function SoftGlow() {
+  // light leaking up from the bottom edge, after the reference: a soft-sided beam
+  // leaning right as it rises, a dark gap, then a faint second sliver at the edge
+  const fadeUp = "linear-gradient(to top, #000 0%, rgba(0,0,0,.55) 45%, transparent 85%)";
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-      {/* a soft diagonal sweep of light, not a circle: darkest top-left, brightest in a
-          wide band from the bottom middle up to the right edge, easing off in the corner */}
-      <div className="absolute -inset-[15%] bg-[linear-gradient(125deg,transparent_42%,oklch(0.42_0.11_152/0.32)_60%,oklch(0.52_0.13_153/0.4)_70%,oklch(0.38_0.1_151/0.22)_82%,transparent_96%)] blur-2xl" />
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <div
-        className="absolute inset-0 opacity-[0.07] mix-blend-overlay"
+        className="absolute -bottom-[10%] left-[22%] h-[120%] w-[62%] origin-bottom rotate-[14deg] bg-[linear-gradient(90deg,transparent_0%,oklch(0.36_0.1_152/0.35)_30%,oklch(0.55_0.15_153/0.75)_62%,oklch(0.6_0.16_153/0.85)_70%,transparent_80%)] blur-[18px]"
+        style={{ maskImage: fadeUp, WebkitMaskImage: fadeUp }}
+      />
+      <div
+        className="absolute -bottom-[5%] right-[2%] h-[70%] w-[16%] origin-bottom rotate-[14deg] bg-[linear-gradient(90deg,transparent,oklch(0.5_0.13_153/0.45)_55%,transparent)] blur-[10px]"
+        style={{ maskImage: fadeUp, WebkitMaskImage: fadeUp }}
+      />
+      <div
+        className="absolute inset-0 opacity-[0.16] mix-blend-overlay"
         style={{ backgroundImage: GRAIN }}
       />
     </div>
